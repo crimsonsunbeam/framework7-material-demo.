@@ -1,0 +1,25 @@
+[build]
+  publish = "public"
+
+# Прямые ссылки на экраны приложения: маршрутизацией занимается Framework7.
+[[redirects]]
+  from = "/profile"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/index.html"
+  status = 200
+
+# Остальные адреса показывают экран «Страница не найдена» с честным кодом 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

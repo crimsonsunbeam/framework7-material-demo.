@@ -1,0 +1,11 @@
+{
+  "name": "Сирень",
+  "short_name": "Сирень",
+  "description": "Демо-приложение на Framework7 в стиле Material You",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf7ff",
+  "theme_color": "#fdf7ff",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Сирень — демонстрационное мобильное приложение на Framework7 в стиле Material You.">
+  <meta name="theme-color" content="#fdf7ff">
+  <title>Сирень</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script>
+    // Тема выбирается до первой отрисовки, чтобы экран не мигал.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('siren.theme'); } catch (e) {}
+      if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/framework7@9.4.0/framework7-bundle.min.css"
+        integrity="sha384-o+JsB782j6BVdqL+xdmw8ifqw2C2pMekCOsZ/yQE4j6DqyHm8tqWjFrB6Jqzw9ch" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/golos-text@5.3.1/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5.3.1/index.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-flower" viewBox="-20 -20 40 40" overflow="visible" width="40" height="40" x="-20" y="-20">
+      <ellipse cy="-9.5" rx="6.6" ry="8.5"/><ellipse cy="9.5" rx="6.6" ry="8.5"/>
+      <ellipse cx="-9.5" rx="8.5" ry="6.6"/><ellipse cx="9.5" rx="8.5" ry="6.6"/>
+      <circle r="2.8" class="eye"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15V15a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.500H5.500A1.500 1.500 0 0 1 4 19z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.6-4 3.700-6 7.500-6s6.900 2 7.500 6z"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.600"/><circle cx="9" cy="17" r="2.600"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 19l.8-3.800L16 5a2.100 2.100 0 0 1 3 3L8.800 18.200zM14 7l3 3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.500"/><circle cx="17.500" cy="5.500" r="2.500"/><circle cx="17.500" cy="18.500" r="2.500"/><path d="M8.200 10.800l7.100-4M8.200 13.200l7.100 4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.200-5.100L5 9M5 4.500V9h4.500"/></symbol>
+  </svg>
+
+  <div id="app">
+    <div class="view view-main">
+      <nav class="toolbar tabbar tabbar-icons toolbar-bottom" aria-label="Основная навигация">
+        <div class="toolbar-inner">
+          <a href="/" class="link tab" data-tab="home"><span class="tab-pill"><svg class="ico"><use href="#i-home"/></svg></span><span class="tabbar-label">Главная</span></a>
+          <a href="/profile/" class="link tab" data-tab="profile"><span class="tab-pill"><svg class="ico"><use href="#i-person"/></svg></span><span class="tabbar-label">Профиль</span></a>
+          <a href="/settings/" class="link tab" data-tab="settings"><span class="tab-pill"><svg class="ico"><use href="#i-tune"/></svg></span><span class="tabbar-label">Настройки</span></a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <noscript><p class="boot-error">Чтобы открыть приложение, включите JavaScript в браузере.</p></noscript>
+
+  <!-- Главная -->
+  <template id="page-home">
+    <div class="page" data-name="home">
+      <header class="navbar">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner">
+          <div class="title">Сирень</div>
+          <div class="right"><button type="button" class="icon-btn" data-action="toggle-theme"><svg class="ico only-light"><use href="#i-moon"/></svg><svg class="ico only-dark"><use href="#i-sun"/></svg></button></div>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="wrap home-grid">
+          <section class="hero">
+            <svg class="lilac" viewBox="0 0 320 270" aria-hidden="true">
+              <use href="#i-flower" class="f1" transform="translate(161 117) rotate(21) scale(0.81)"/>
+              <use href="#i-flower" class="f2" transform="translate(100 210) rotate(23) scale(1.04)"/>
+              <use href="#i-flower" class="f3" transform="translate(204 71) rotate(8) scale(0.94)"/>
+              <use href="#i-flower" class="f1" transform="translate(118 137) rotate(82) scale(0.85)"/>
+              <use href="#i-flower" class="f2" transform="translate(245 76) rotate(44) scale(1.00)"/>
+              <use href="#i-flower" class="f3" transform="translate(178 23) rotate(56) scale(0.84)"/>
+              <use href="#i-flower" class="f1" transform="translate(164 191) rotate(44) scale(0.88)"/>
+              <use href="#i-flower" class="f2" transform="translate(271 115) rotate(73) scale(1.09)"/>
+              <use href="#i-flower" class="f3" transform="translate(195 166) rotate(51) scale(0.86)"/>
+              <use href="#i-flower" class="f1" transform="translate(233 47) rotate(28) scale(1.10)"/>
+              <use href="#i-flower" class="f2" transform="translate(135 93) rotate(79) scale(1.01)"/>
+              <use href="#i-flower" class="f3" transform="translate(187 139) rotate(40) scale(0.89)"/>
+              <use href="#i-flower" class="f1" transform="translate(217 120) rotate(47) scale(1.03)"/>
+              <use href="#i-flower" class="f2" transform="translate(127 185) rotate(13) scale(0.98)"/>
+              <use href="#i-flower" class="f3" transform="translate(273 70) rotate(3) scale(1.04)"/>
+              <use href="#i-flower" class="f1" transform="translate(204 38) rotate(67) scale(0.94)"/>
+              <use href="#i-flower" class="f2" transform="translate(156 145) rotate(15) scale(1.11)"/>
+              <use href="#i-flower" class="f3" transform="translate(176 51) rotate(34) scale(1.08)"/>
+              <use href="#i-flower" class="f1" transform="translate(145 60) rotate(38) scale(1.10)"/>
+              <use href="#i-flower" class="f2" transform="translate(153 6) rotate(16) scale(0.86)"/>
+              <use href="#i-flower" class="f3" transform="translate(94 167) rotate(27) scale(1.04)"/>
+              <use href="#i-flower" class="f1" transform="translate(161 88) rotate(49) scale(0.82)"/>
+              <use href="#i-flower" class="f2" transform="translate(243 107) rotate(31) scale(0.87)"/>
+              <use href="#i-flower" class="f3" transform="translate(126 216) rotate(7) scale(0.80)"/>
+              <use href="#i-flower" class="f1" transform="translate(140 31) rotate(82) scale(0.94)"/>
+              <use href="#i-flower" class="f2" transform="translate(188 101) rotate(57) scale(1.02)"/>
+              <use href="#i-flower" class="f3" transform="translate(244 136) rotate(89) scale(0.91)"/>
+              <use href="#i-flower" class="f1" transform="translate(217 147) rotate(51) scale(1.00)"/>
+              <use href="#i-flower" class="f2" transform="translate(110 110) rotate(20) scale(0.96)"/>
+              <use href="#i-flower" class="f3" transform="translate(294 94) rotate(27) scale(0.81)"/>
+            </svg>
+            <button type="button" class="lucky" data-action="lucky" aria-label="Цветок с пятью лепестками">
+              <svg viewBox="-20 -20 40 40" aria-hidden="true"><g><ellipse cy="-10" rx="6" ry="8.500"/><ellipse cy="-10" rx="6" ry="8.500" transform="rotate(72)"/><ellipse cy="-10" rx="6" ry="8.500" transform="rotate(144)"/><ellipse cy="-10" rx="6" ry="8.500" transform="rotate(216)"/><ellipse cy="-10" rx="6" ry="8.500" transform="rotate(288)"/></g><circle r="3" class="eye"/></svg>
+            </button>
+            <div class="hero-text">
+              <p class="hero-date" data-bind="date"></p>
+              <h1 data-bind="greeting">Добро пожаловать</h1>
+              <p>Таймер, заметка и пара настроек. Найдите в грозди цветок с пятью лепестками.</p>
+              <button type="button" class="btn btn-filled" data-action="welcome">Что здесь есть</button>
+            </div>
+          </section>
+
+          <section class="actions" aria-label="Быстрые действия">
+            <article class="tile focus-card">
+              <div>
+                <h2>Фокус</h2>
+                <p data-bind="focus-hint">25 минут на одно дело</p>
+              </div>
+              <div class="focus-time" data-bind="focus-time" role="timer">25:00</div>
+              <button type="button" class="btn btn-tonal" data-action="focus">Начать</button>
+              <div class="focus-bar" aria-hidden="true"><span data-bind="focus-bar"></span></div>
+            </article>
+            <button type="button" class="tile tile-btn note-card" data-action="note">
+              <span class="badge"><svg class="ico"><use href="#i-note"/></svg></span>
+              <span class="tile-title">Заметка</span>
+              <span class="tile-text" data-bind="note"></span>
+            </button>
+            <button type="button" class="tile tile-btn share-card" data-action="share">
+              <span class="badge"><svg class="ico"><use href="#i-share"/></svg></span>
+              <span class="tile-title">Поделиться</span>
+              <span class="tile-text">Отправить ссылку на приложение</span>
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- Профиль -->
+  <template id="page-profile">
+    <div class="page" data-name="profile">
+      <header class="navbar">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner"><div class="title">Профиль</div></div>
+      </header>
+      <main class="page-content">
+        <div class="wrap narrow">
+          <section class="person">
+            <div class="avatar" role="img" aria-label="Аватар: инициалы ВЛ"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#i-flower"/><circle r="12"/></svg><span aria-hidden="true">ВЛ</span></div>
+            <h1>Вера Лаптева</h1>
+            <p>Иллюстратор, Казань</p>
+          </section>
+          <h2 class="section-title">Данные аккаунта</h2>
+          <dl class="tile details">
+            <div><dt>Почта</dt><dd>vera.lapteva@example.com</dd></div>
+            <div><dt>Имя пользователя</dt><dd>@vera_lapteva</dd></div>
+            <div><dt>Дата регистрации</dt><dd>14 марта 2026</dd></div>
+            <div><dt>Язык</dt><dd>Русский</dd></div>
+          </dl>
+          <p class="hint">Это вымышленный профиль для демонстрации. Входа и сервера у приложения нет.</p>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- Настройки -->
+  <template id="page-settings">
+    <div class="page" data-name="settings">
+      <header class="navbar">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner"><div class="title">Настройки</div></div>
+      </header>
+      <main class="page-content">
+        <div class="wrap narrow">
+          <h1 class="visually-hidden">Настройки</h1>
+          <h2 class="section-title">Оформление</h2>
+          <div class="tile rows">
+            <label class="row">
+              <svg class="ico"><use href="#i-moon"/></svg>
+              <span class="row-text"><span>Тёмная тема</span><small data-bind="theme-hint"></small></span>
+              <span class="toggle"><input type="checkbox" role="switch" data-action="dark-switch"><span class="toggle-icon"></span></span>
+            </label>
+          </div>
+          <h2 class="section-title">Приложение</h2>
+          <div class="tile rows">
+            <button type="button" class="row" data-action="reset">
+              <svg class="ico"><use href="#i-reset"/></svg>
+              <span class="row-text"><span>Сбросить данные</span><small>Удалить заметку и выбор темы</small></span>
+            </button>
+            <button type="button" class="row" data-action="about">
+              <svg class="ico"><use href="#i-info"/></svg>
+              <span class="row-text"><span>О приложении</span><small>Версия 1.0.0</small></span>
+            </button>
+          </div>
+          <p class="hint">Заметка и тема хранятся только в этом браузере.</p>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- 404 -->
+  <template id="page-missing">
+    <div class="page" data-name="missing">
+      <header class="navbar">
+        <div class="navbar-bg"></div>
+        <div class="navbar-inner"><div class="title">Сирень</div></div>
+      </header>
+      <main class="page-content">
+        <div class="wrap narrow missing">
+          <h1>Страница не найдена</h1>
+          <p>По этому адресу ничего нет. Проверьте ссылку или вернитесь на главную.</p>
+          <a href="/" class="btn btn-filled">На главную</a>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/framework7@9.4.0/framework7-bundle.min.js"
+          integrity="sha384-hwyWM5c0W643g6Lf+hFS7jz7acijctm0c1IDZnzPUe3A6cXK0U3l7dSvEPz+Dp5Q" crossorigin="anonymous"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
